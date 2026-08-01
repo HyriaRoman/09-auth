@@ -1,0 +1,54 @@
+import { Roboto } from "next/font/google";
+import type { Metadata } from "next";
+import "./globals.css";
+
+import Header from "@/components/Header/Header";
+import Footer from "@/components/Footer/Footer";
+import TanStackProvider from "@/components/TanStackProvider/TanStackProvider";
+
+const roboto = Roboto({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-roboto",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: "NoteHub",
+  description: "Keep your notes online",
+  openGraph: {
+    title: "NoteHub",
+    description: "Keep your notes online",
+    url: `${process.env.NEXT_PUBLIC_URL_BASE}`,
+    images: [
+      {
+        url: `${process.env.NEXT_PUBLIC_URL_BASE}/images/notehub-og-meta.jpg`,
+        width: 1200,
+        height: 630,
+        alt: "NoteHub",
+      },
+    ],
+    type: "website",
+  },
+};
+
+export default function RootLayout({
+  children,
+  modal,
+}: Readonly<{
+  children: React.ReactNode;
+  modal: React.ReactNode;
+}>) {
+  return (
+    <html lang="en">
+      <body className={roboto.variable}>
+        <TanStackProvider>
+          <Header />
+          {children}
+          {modal}
+          <Footer />
+        </TanStackProvider>
+      </body>
+    </html>
+  );
+}
