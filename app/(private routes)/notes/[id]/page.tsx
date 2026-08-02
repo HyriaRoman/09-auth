@@ -19,11 +19,11 @@ export async function generateMetadata({
     openGraph: {
       title: `${note.title} | NoteHub`,
       description: note.content.slice(0, 100),
-      url: `${process.env.NEXT_PUBLIC_URL_BASE}/notes/${id}`,
+      url: `${process.env.NEXT_PUBLIC_URL}/notes/${id}`,
       siteName: "NoteHub",
       images: [
         {
-          url: `${process.env.NEXT_PUBLIC_URL_BASE}/images/notehub-og-meta.jpg`,
+          url: `${process.env.NEXT_PUBLIC_URL}/images/notehub-og-meta.jpg`,
           width: 1200,
           height: 630,
           alt: note.title,

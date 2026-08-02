@@ -7,10 +7,10 @@ export const metadata: Metadata = {
   openGraph: {
     title: "404 - Page not found | NoteHub",
     description: "Sorry, the page you are looking for does not exist.",
-    url: `${process.env.NEXT_PUBLIC_URL_BASE}`,
+    url: `${process.env.NEXT_PUBLIC_URL}`,
     images: [
       {
-        url: `${process.env.NEXT_PUBLIC_URL_BASE}/images/notehub-og-meta.jpg`,
+        url: `${process.env.NEXT_PUBLIC_URL}/images/notehub-og-meta.jpg`,
         width: 1200,
         height: 630,
         alt: "NoteHub - 404",

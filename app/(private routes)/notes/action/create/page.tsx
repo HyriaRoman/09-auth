@@ -8,10 +8,10 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Create New Note | NoteHub",
     description: "Keep your notes online",
-    url: `${process.env.NEXT_PUBLIC_URL_BASE}`,
+    url: `${process.env.NEXT_PUBLIC_URL}`,
     images: [
       {
-        url: `${process.env.NEXT_PUBLIC_URL_BASE}/images/notehub-og-meta.jpg`,
+        url: `${process.env.NEXT_PUBLIC_URL}/images/notehub-og-meta.jpg`,
         width: 1200,
         height: 630,
         alt: "NoteHub",
