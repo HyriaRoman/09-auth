@@ -43,30 +43,39 @@ export async function deleteNote(noteId: NoteId): Promise<Note> {
 }
 
 interface RegisterRequest {
-  email: string,
-  password: string,
+  email: string;
+  password: string;
 }
 
-export async function register(data: RegisterRequest) {
+export async function register(data: RegisterRequest): Promise<User> {
   const res = await api.post<User>(`/auth/register`, data);
   return res.data;
 }
 
-
 interface LoginRequest {
-  email: string,
-  password: string,
+  email: string;
+  password: string;
 }
 
-export async function login(data: LoginRequest) {
+export async function login(data: LoginRequest): Promise<User> {
   const res = await api.post<User>(`/auth/login`, data);
   return res.data;
 }
 
 export async function logout() {}
 
-export async function checkSession() {}
+interface SessionStatus {
+  message: string;
+}
 
-export async function getMe() {}
+export async function checkSession(): Promise<SessionStatus> {
+  const res = await api.get<SessionStatus>(`/auth/session`);
+  return res.data;
+}
+
+export async function getMe(): Promise<User> {
+  const res = await api.get<User>(`/users/me`);
+  return res.data;
+}
 
 export async function updateMe() {}
