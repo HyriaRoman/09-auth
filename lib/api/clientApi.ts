@@ -80,4 +80,12 @@ export async function getMe(): Promise<User> {
   return res.data;
 }
 
-export async function updateMe() {}
+interface EditProfileRequest{
+  email?: string,
+  username?: string,
+}
+
+export async function updateMe(data: EditProfileRequest): Promise<User> {
+  const res = await api.patch<User>(`/users/me`, data);
+  return res.data;
+}
