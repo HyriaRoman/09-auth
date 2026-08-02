@@ -6,6 +6,7 @@ import * as Yup from "yup";
 import { useState } from "react";
 import { register } from "@/lib/api/clientApi";
 import { ApiError } from "next/dist/server/api-utils";
+import { useAuthStore } from "@/lib/store/authStore";
 
 const REGISTRATION_REQUEST_SCHEMA = Yup.object().shape({
   email: Yup.string().email().required("Email is required"),
@@ -15,6 +16,7 @@ const REGISTRATION_REQUEST_SCHEMA = Yup.object().shape({
 export default function SignInPage() {
   const router = useRouter();
   const [error, setError] = useState<string>("");
+    const setUser = useAuthStore((state) => state.setUser)
 
   async function handleSubmit(formData: FormData) {
     try {
@@ -27,6 +29,7 @@ export default function SignInPage() {
       const res = await register(data);
 
       if (res) {
+        setUser(res);
         router.push("/profile");
       } else {
         setError("Invalid email or password");
