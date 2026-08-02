@@ -52,7 +52,16 @@ export async function register(data: RegisterRequest) {
   return res.data;
 }
 
-export async function login() {}
+
+interface LoginRequest {
+  email: string,
+  password: string,
+}
+
+export async function login(data: LoginRequest) {
+  const res = await api.post<User>(`/auth/login`, data);
+  return res.data;
+}
 
 export async function logout() {}
 

@@ -32,7 +32,7 @@ export default function SignInPage() {
         setError("Invalid email or password");
       }
     } catch (err: any) {
-      console.error("Error while creating a note:", err);
+      console.error("Error occurred while signing up:", err);
       if (err instanceof Error) setError(err.message);
       else if (err instanceof ApiError)
         setError((err as ApiError).message ?? "Oops... some error");
