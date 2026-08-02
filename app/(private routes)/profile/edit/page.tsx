@@ -45,7 +45,7 @@ export default function EditProfile() {
 
         <form className={css.profileInfo} action={handleSave}>
           <div className={css.usernameWrapper}>
-            <label htmlFor="username">Username:</label>
+            <label htmlFor={`${formId}-username`}>Username:</label>
             <input
               id={`${formId}-username`}
               name="username"
