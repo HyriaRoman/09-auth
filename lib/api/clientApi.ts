@@ -1,5 +1,6 @@
 "use client";
 
+import { User } from "@/types/user";
 import api from "./api";
 
 import type { Note, NewNote, NoteId, NoteTag } from "@/types/note.ts";
@@ -41,7 +42,15 @@ export async function deleteNote(noteId: NoteId): Promise<Note> {
   return res.data;
 }
 
-export async function register() {}
+interface RegisterRequest {
+  email: string,
+  password: string,
+}
+
+export async function register(data: RegisterRequest) {
+  const res = await api.post<User>(`/auth/register`, data);
+  return res.data;
+}
 
 export async function login() {}
 
