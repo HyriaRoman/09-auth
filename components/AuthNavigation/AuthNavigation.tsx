@@ -18,13 +18,17 @@ export default function AuthNavigation() {
 
     clearIsAuthenticated();
 
-    router.push('/sign-in');
-  };
+    router.push("/sign-in");
+  }
 
   return (
     <>
       {isAuthenticated ? (
         <>
+          <li>
+            <Link href="/notes/filter/all">Notes</Link>
+          </li>
+
           <li className={css.navigationItem}>
             <Link
               href="/profile"
@@ -37,7 +41,9 @@ export default function AuthNavigation() {
 
           <li className={css.navigationItem}>
             <p className={css.userEmail}>{user?.email}</p>
-            <button className={css.logoutButton} onClick={handleLogout}>Logout</button>
+            <button className={css.logoutButton} onClick={handleLogout}>
+              Logout
+            </button>
           </li>
         </>
       ) : (
