@@ -7,7 +7,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import Loader from "../Loader/Loader";
 import ErrorDisplay from "../ErrorMessage/ErrorMessage";
 import type { NoteTag, NewNote } from "@/types/note";
-import { createNote } from "@/lib/api";
+import { createNote } from "@/lib/api/clientApi";
 
 import css from "./NoteForm.module.css";
 import { useNoteDraftStore } from "@/lib/store/noteStore";

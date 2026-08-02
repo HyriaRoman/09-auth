@@ -1,16 +1,8 @@
-import axios from "axios";
+"use client";
+
+import api from "./api";
 
 import type { Note, NewNote, NoteId, NoteTag } from "@/types/note.ts";
-
-const NOTEHUB_API = axios.create({
-  baseURL: "https://notehub-public.goit.study/api/",
-  headers: {
-    Authorization: `Bearer ${process.env.NEXT_PUBLIC_NOTEHUB_TOKEN}`,
-  },
-  params: {
-    perPage: 12,
-  },
-});
 
 interface NotehubFetchResponse {
   notes: Note[];
@@ -23,10 +15,11 @@ export async function fetchNotes(
   tag?: NoteTag | "all" | null,
 ): Promise<NotehubFetchResponse> {
   const tagFilter = tag && tag !== "all" ? { tag } : {};
-  const res = await NOTEHUB_API.get<NotehubFetchResponse>("/notes", {
+  const res = await api.get<NotehubFetchResponse>("/notes", {
     params: {
       search: query,
       page,
+      perPage: 12,
       ...tagFilter,
     },
   });
@@ -34,16 +27,28 @@ export async function fetchNotes(
 }
 
 export async function fetchNoteById(id: NoteId): Promise<Note> {
-  const res = await NOTEHUB_API.get<Note>(`/notes/${id}`);
+  const res = await api.get<Note>(`/notes/${id}`);
   return res.data;
 }
 
 export async function createNote(newNote: NewNote): Promise<Note> {
-  const res = await NOTEHUB_API.post<Note>("/notes", newNote);
+  const res = await api.post<Note>("/notes", newNote);
   return res.data;
 }
 
 export async function deleteNote(noteId: NoteId): Promise<Note> {
-  const res = await NOTEHUB_API.delete<Note>(`/notes/${noteId}`);
+  const res = await api.delete<Note>(`/notes/${noteId}`);
   return res.data;
 }
+
+export async function register() {}
+
+export async function login() {}
+
+export async function logout() {}
+
+export async function checkSession() {}
+
+export async function getMe() {}
+
+export async function updateMe() {}
