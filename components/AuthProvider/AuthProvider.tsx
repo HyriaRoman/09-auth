@@ -9,10 +9,8 @@ interface Props {
 }
 
 export default function AuthProvider({ children }: Props) {
-  const { setUser, clearIsAuthenticated } = useAuthStore((state) => ({
-    setUser: state.setUser,
-    clearIsAuthenticated: state.clearIsAuthenticated,
-  }));
+  const setUser = useAuthStore((state) => state.setUser);
+  const clearIsAuthenticated = useAuthStore((state) => state.clearIsAuthenticated);
 
   useEffect(() => {
     const fetchUser = async () => {

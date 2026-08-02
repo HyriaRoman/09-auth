@@ -62,15 +62,17 @@ export async function login(data: LoginRequest): Promise<User> {
   return res.data;
 }
 
-export async function logout() {}
-
-interface SessionStatus {
-  message: string;
+export async function logout() {
+  await api.post("/auth/logout");
 }
 
-export async function checkSession(): Promise<SessionStatus> {
+interface SessionStatus {
+  success: boolean;
+}
+
+export async function checkSession(): Promise<boolean> {
   const res = await api.get<SessionStatus>(`/auth/session`);
-  return res.data;
+  return res.data.success;
 }
 
 export async function getMe(): Promise<User> {
