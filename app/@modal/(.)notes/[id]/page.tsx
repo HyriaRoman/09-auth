@@ -1,4 +1,6 @@
-import { fetchNoteById } from "@/lib/api/clientApi";
+"use server";
+
+import { fetchNoteById } from "@/lib/api/serverApi";
 import {
   QueryClient,
   HydrationBoundary,

@@ -1,3 +1,5 @@
+"use server";
+
 import css from "./CreateNote.module.css";
 import { Metadata } from "next";
 import CreateNoteClient from "./CreateNote.client";
