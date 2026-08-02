@@ -1,5 +1,3 @@
-"use server";
-
 import { fetchNoteById } from "@/lib/api/serverApi";
 import {
   QueryClient,

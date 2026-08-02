@@ -1,5 +1,3 @@
-"use server";
-
 import Link from "next/link";
 import css from "./ProfilePage.module.css";
 import { getMe } from "@/lib/api/serverApi";

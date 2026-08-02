@@ -1,5 +1,3 @@
-"use server";
-
 import { cookies } from "next/headers";
 import api from "./api";
 import { AxiosResponse } from "axios";
