@@ -58,12 +58,13 @@ export default function NoteForm({ }: NoteFormProps) {
         content: formData.get("content"),
         tag: formData.get("tag"),
       });
-      await mutateAsync({
+      const res = await mutateAsync({
         title: data.title.trim(),
         content: data.content?.trim() || "",
         tag: data.tag as NoteTag,
       });
       clearDraft();
+      router.push(`/notes/${res.id}`);
     } catch (err: any) {
       console.error("Error while creating a note:", err);
       if (err instanceof Error) setError(err);
